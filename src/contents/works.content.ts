@@ -44,11 +44,11 @@ export const works: Work[] = [
     tags: [{ label: 'Swift', icon: 'swift' }, { label: 'Python', icon: 'py' }],
     ja: {
       title: 'Whub',
-      description: 'AIとの対話、ファイル編集、ターミナルをひとつにまとめたmacOS向けの開発環境。',
+      description: 'AIとの対話と開発作業を一元管理するmacOSアプリと、複数の開発環境を横断するCLIを継続的に開発。',
     },
     en: {
       title: 'Whub',
-      description: 'A macOS workspace that brings AI conversations, file editing, and the terminal together.',
+      description: 'I develop and maintain a macOS app that brings AI conversations and coding together, plus a CLI for working across development environments.',
     },
   },
   {
@@ -60,11 +60,11 @@ export const works: Work[] = [
     tags: [{ label: 'Python', icon: 'py' }, { label: 'Raspberry Pi', icon: 'raspberrypi' }],
     ja: {
       title: '漂着ごみモニタリング',
-      description: '離島の海岸で漂着ごみを検出し、携帯回線の届かない場所から検出結果を送るシステム。',
+      description: '携帯回線の届かない離島で漂着ごみを監視するシステムを開発。物体検出AIからクラウド基盤、Webでの可視化までを担当。',
     },
     en: {
       title: 'Marine debris monitoring',
-      description: 'A system that detects debris on island beaches and transmits the results beyond cellular coverage.',
+      description: 'I built the object detection model, cloud infrastructure, and web dashboard for a system that monitors debris on island beaches without cellular coverage.',
     },
   },
   {
@@ -81,11 +81,11 @@ export const works: Work[] = [
     ],
     ja: {
       title: 'ClusTime',
-      description: '同じ趣味を持つ人が集まり、話題ごとにタイムラインを切り替えられるSNS。',
+      description: '趣味や関心ごとにタイムラインを切り替えられるSNSを共同開発。Flutterによるフロントエンド設計とiOS版の実装を主導。',
     },
     en: {
       title: 'ClusTime',
-      description: 'A social app with separate timelines for each community, built around shared interests.',
+      description: 'I co-developed a social app with separate timelines for different interests. I led the Flutter frontend design and iOS implementation.',
     },
   },
   {
