@@ -48,7 +48,7 @@ function WorkDetailPage({ section }: { section: Work['section'] }) {
                 {title}
               </Title>
               <Text fz="clamp(1rem, 1.5vw, 1.125rem)" lh={1.8} c="gray.7">{description}</Text>
-              <TagList tags={work.tags} />
+              <TagList tags={work.tags} iconsOnly={section === 'works'} />
             </Stack>
           </Grid.Col>
           <Grid.Col span={{ base: 12, sm: 4 }}>
