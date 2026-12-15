@@ -15,7 +15,7 @@ function WorkCard({ work, headingOrder }: WorkCardProps) {
 
   return (
     <PreviewCard
-      to={`/${lang}/works/${work.id}`}
+      to={`/${lang}/${work.section}/${work.id}`}
       {...get(work)}
       headingOrder={headingOrder}
       background={`linear-gradient(145deg, #ffffffa8, transparent), ${work.tint}`}

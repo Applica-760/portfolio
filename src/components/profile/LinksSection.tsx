@@ -1,16 +1,17 @@
 import { useContent } from '../../hooks/useContent';
-import { profileContent } from '../../contents';
+import { linksContent } from '../../contents';
 import LinkCard from '../ui/LinkCard';
 import PreviewSection from '../ui/PreviewSection';
 
-function LinksSection() {
+function LinksSection({ showAll = false }: { showAll?: boolean }) {
   const { get } = useContent();
-  const { links } = get(profileContent);
+  const links = get(linksContent);
+  const items = showAll ? links.items : links.featured;
 
   return (
-    <PreviewSection title={links.heading}>
-      {links.items.map(item => (
-        <LinkCard key={item.url} {...item} />
+    <PreviewSection title={links.heading} path="links" showAll={showAll}>
+      {items.map(item => (
+        <LinkCard key={item.url} {...item} headingOrder={showAll ? 2 : 3} />
       ))}
     </PreviewSection>
   );

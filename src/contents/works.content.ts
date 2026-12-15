@@ -1,6 +1,7 @@
 import type { LocalizedContent } from './types';
 import whubIcon from '../assets/whub.png';
 import marineDebrisIcon from '../assets/marine-debris.svg';
+import pkshaLogo from '../assets/pksha.svg';
 import esnLabIcon from '../assets/esn-lab.svg';
 import docDrillIcon from '../assets/doc-drill.svg';
 import portfolioIcon from '../assets/portfolio.svg';
@@ -18,6 +19,7 @@ interface WorkCopy {
 
 export interface Work extends LocalizedContent<WorkCopy> {
   id: string;
+  section: 'works' | 'experience';
   featured?: boolean;
   icon: string;
   iconWidth?: string;
@@ -27,13 +29,14 @@ export interface Work extends LocalizedContent<WorkCopy> {
 }
 
 export const worksContent = {
-  ja: { heading: 'Works', moreLabel: 'すべて見る', backLabel: 'トップへ' },
-  en: { heading: 'Works', moreLabel: 'View all', backLabel: 'Back to home' },
+  ja: { works: 'Works', experience: 'Experience' },
+  en: { works: 'Works', experience: 'Experience' },
 };
 
 export const works: Work[] = [
   {
     id: 'whub',
+    section: 'works',
     featured: true,
     icon: whubIcon,
     iconWidth: '38%',
@@ -50,6 +53,7 @@ export const works: Work[] = [
   },
   {
     id: 'contest',
+    section: 'works',
     featured: true,
     icon: marineDebrisIcon,
     tint: '#ace4e3',
@@ -65,6 +69,7 @@ export const works: Work[] = [
   },
   {
     id: 'clustime',
+    section: 'works',
     featured: true,
     icon: `${import.meta.env.BASE_URL}clustime/clustime_logo.png`,
     tint: '#ffd1bd',
@@ -85,22 +90,61 @@ export const works: Work[] = [
   },
   {
     id: 'laplust',
+    section: 'experience',
+    featured: true,
     icon: 'https://laplust.com/assets/design/d7Wl5jmDOV/s-245x64_webp_db967eb4-7416-41f0-9308-7fc8458e6c59.webp',
     iconWidth: '60%',
     wordmark: true,
     tint: '#d0cdf2',
     tags: [{ label: 'Python', icon: 'py' }, { label: 'PyTorch', icon: 'pytorch' }],
     ja: {
-      title: '株式会社LAplust様での長期インターン',
-      description: '株式会社LAplust様とのAIモデル調査・実装・検証に従事',
+      title: '株式会社LAplust',
+      description: '長期インターンで、画像認識や強化学習などのAIモデルの調査・実装・検証を担当。',
     },
     en: {
-      title: 'Long-term Internship at LAplust Inc.',
-      description: 'Engaged in research, implementation, and evaluation of AI models in collaboration with LAplust Inc.',
+      title: 'LAplust Inc.',
+      description: 'A long-term internship researching, implementing, and evaluating models for computer vision and reinforcement learning.',
+    },
+  },
+  {
+    id: 'pksha',
+    section: 'experience',
+    featured: true,
+    icon: pkshaLogo,
+    iconWidth: '54%',
+    wordmark: true,
+    tint: '#cddae2',
+    tags: [],
+    ja: {
+      title: '株式会社PKSHA Technology',
+      description: '熟練者の知見を生かして建設スケジュールを提案するシステムのDB・API設計を担当。',
+    },
+    en: {
+      title: 'PKSHA Technology Inc.',
+      description: 'Designed the database and API for a construction scheduling system that draws on experienced planners’ knowledge.',
+    },
+  },
+  {
+    id: 'exawizards',
+    section: 'experience',
+    featured: true,
+    icon: 'https://exawizards.com/wp/wp-content/themes/ew2020/assets/images/common/logo-exawizards-exablue.webp',
+    iconWidth: '65%',
+    wordmark: true,
+    tint: '#bdddf8',
+    tags: [],
+    ja: {
+      title: '株式会社エクサウィザーズ',
+      description: '自動車部品の組み立て工程で、視覚言語モデルとオントロジーを活用した作業者の行動認識に着手。',
+    },
+    en: {
+      title: 'ExaWizards Inc.',
+      description: 'Began exploring how a vision-language model and an ontology could identify workers’ actions in automotive parts assembly.',
     },
   },
   {
     id: 'esnlab',
+    section: 'works',
     icon: esnLabIcon,
     tint: '#c5dfef',
     tags: [{ label: 'Python', icon: 'py' }],
@@ -115,6 +159,7 @@ export const works: Work[] = [
   },
   {
     id: 'docdrill',
+    section: 'works',
     icon: docDrillIcon,
     tint: '#f3dca8',
     tags: [
@@ -135,6 +180,7 @@ export const works: Work[] = [
   },
   {
     id: 'portfolio',
+    section: 'works',
     icon: portfolioIcon,
     tint: '#c2e3d4',
     tags: [
@@ -153,6 +199,7 @@ export const works: Work[] = [
   },
   {
     id: 'others',
+    section: 'works',
     icon: othersIcon,
     tint: '#d9dce4',
     tags: [],

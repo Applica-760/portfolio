@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate, Outlet, ScrollRestoration, useParams } f
 import { useEffect } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import HomePage from '../pages/Home/Page';
+import LinksPage from '../pages/Links/Page';
 import WorksPage from '../pages/Works/Page';
 import WorkDetailPage from '../pages/Works/DitailPage';
 import Header from '../components/common/Header';
@@ -45,11 +46,23 @@ export const router = createBrowserRouter([
       },
       {
         path: 'works',
-        element: <WorksPage />,
+        element: <WorksPage section="works" />,
       },
       {
         path: 'works/:id',
-        element: <WorkDetailPage />,
+        element: <WorkDetailPage section="works" />,
+      },
+      {
+        path: 'experience',
+        element: <WorksPage section="experience" />,
+      },
+      {
+        path: 'experience/:id',
+        element: <WorkDetailPage section="experience" />,
+      },
+      {
+        path: 'links',
+        element: <LinksPage />,
       },
     ],
   },

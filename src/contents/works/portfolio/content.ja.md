@@ -32,13 +32,15 @@ src/
 │   └── routes.tsx           # /:lang ベースの言語対応ルーティング
 ├── components/
 │   ├── common/              # Header / Footer
-│   ├── profile/             # プロフィールページ専用セクション
-│   ├── works/               # 実績一覧・詳細専用コンポーネント
+│   ├── profile/             # Hero・Links・Education
+│   ├── works/               # Works・Experience 共通のコンポーネント
 │   └── ui/                  # 汎用UIコンポーネント
 ├── contents/
 │   ├── types.ts             # LocalizedContent<T> など共通型
-│   ├── profile.content.ts   # プロフィールページのコンテンツ（ja/en）
-│   ├── works.content.ts     # 実績一覧メタデータ（ja/en）
+│   ├── hero.content.ts      # 名前・専門分野・SNS
+│   ├── links.content.ts     # リンクカードの集約とトップの掲載順
+│   ├── education.content.ts # 学歴（ja/en）
+│   ├── works.content.ts     # Works・Experience の掲載情報（ja/en）
 │   └── works/               # 各実績の詳細コンテンツ
 ├── contexts/
 │   └── LanguageContext.tsx  # 言語状態のグローバル管理

@@ -1,6 +1,7 @@
 import Markdown from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
 import { Fragment, type ReactNode, isValidElement, Children, createContext, useContext } from 'react';
+import type { LinkItem } from '../../contents';
 import LinkCard from './LinkCard';
 import LinkCardContainer from './LinkCardContainer';
 import ImageRow from './ImageRow';
@@ -87,13 +88,13 @@ function MarkdownRenderer({ content }: MarkdownRendererProps) {
             }}
           />
         ),
-        linkcard: ({ node, ...props }: any) => (
+        linkcard: (props: LinkItem & { imagefit?: LinkItem['imageFit'] }) => (
           <LinkCard
-            url={props.url as string}
-            title={props.title as string}
-            description={props.description as string}
-            image={props.image as string}
-            imageFit={(props.imagefit || props.imageFit) as 'width' | 'height' | undefined}
+            url={props.url}
+            title={props.title}
+            description={props.description}
+            image={props.image}
+            imageFit={props.imagefit ?? props.imageFit}
           />
         ),
         'linkcard-container': ({ children }: { children: ReactNode }) => (

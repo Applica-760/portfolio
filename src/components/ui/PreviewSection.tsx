@@ -1,32 +1,41 @@
-import { Group, SimpleGrid, Stack, Title } from '@mantine/core';
-import { useId, type ReactNode } from 'react';
+import { Anchor, SimpleGrid } from '@mantine/core';
+import type { ReactNode } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { previewContent } from '../../contents';
+import { useContent } from '../../hooks/useContent';
+import Section from './Section';
 
 interface PreviewSectionProps {
   title: string;
-  headingOrder?: 1 | 2;
-  backLink?: ReactNode;
-  action?: ReactNode;
+  path: string;
+  showAll: boolean;
   children: ReactNode;
 }
 
-function PreviewSection({ title, headingOrder = 2, backLink, action, children }: PreviewSectionProps) {
-  const titleId = useId();
+function PreviewSection({ title, path, showAll, children }: PreviewSectionProps) {
+  const { lang } = useParams();
+  const { get } = useContent();
+  const { moreLabel, backLabel } = get(previewContent);
 
   return (
-    <section aria-labelledby={titleId}>
-      <Stack gap="clamp(24px, 2.5vw, 36px)" py="clamp(20px, 3vw, 40px)" c="#17191e">
-        {backLink}
-        <Group justify="space-between" align="baseline" wrap="nowrap">
-          <Title id={titleId} order={headingOrder} m={0} fz="clamp(1.75rem, 3vw, 2.5rem)" fw={650}>
-            {title}
-          </Title>
-          {action}
-        </Group>
-        <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="xl" verticalSpacing={36}>
-          {children}
-        </SimpleGrid>
-      </Stack>
-    </section>
+    <Section
+      title={title}
+      headingOrder={showAll ? 1 : 2}
+      backLink={showAll && (
+        <Anchor component={Link} to={`/${lang}`} w="fit-content" c="inherit" fw={600} size="md">
+          <span aria-hidden="true">←</span> {backLabel}
+        </Anchor>
+      )}
+      action={!showAll && (
+        <Anchor component={Link} to={`/${lang}/${path}`} c="inherit" fw={600} size="sm">
+          {moreLabel} <span aria-hidden="true">→</span>
+        </Anchor>
+      )}
+    >
+      <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="xl" verticalSpacing={36}>
+        {children}
+      </SimpleGrid>
+    </Section>
   );
 }
 

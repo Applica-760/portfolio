@@ -32,13 +32,15 @@ src/
 │   └── routes.tsx           # Language-aware routing based on /:lang
 ├── components/
 │   ├── common/              # Header / Footer
-│   ├── profile/             # Profile page sections
-│   ├── works/               # Works list and detail components
+│   ├── profile/             # Hero, Links, and Education
+│   ├── works/               # Shared Works and Experience components
 │   └── ui/                  # Shared UI components
 ├── contents/
 │   ├── types.ts             # Shared types including LocalizedContent<T>
-│   ├── profile.content.ts   # Profile page content (ja/en)
-│   ├── works.content.ts     # Works list metadata (ja/en)
+│   ├── hero.content.ts      # Name, fields, and social links
+│   ├── links.content.ts     # Link collection and homepage selection
+│   ├── education.content.ts # Education (ja/en)
+│   ├── works.content.ts     # Works and Experience metadata (ja/en)
 │   └── works/               # Detailed content for each work
 ├── contexts/
 │   └── LanguageContext.tsx  # Global language state management

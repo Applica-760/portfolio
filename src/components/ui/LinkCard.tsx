@@ -1,19 +1,16 @@
 import { Image, Text } from '@mantine/core';
+import type { LinkItem } from '../../contents';
 import PreviewCard from './PreviewCard';
 
-interface LinkCardProps {
-  url: string;
-  title: string;
-  description?: string;
-  image?: string;
-  imageFit?: 'width' | 'height';
+interface LinkCardProps extends LinkItem {
+  headingOrder?: 2 | 3;
 }
 
-function LinkCard({ url, title, description, image, imageFit }: LinkCardProps) {
+function LinkCard({ url, title, description, image, imageFit, headingOrder }: LinkCardProps) {
   const isLogo = imageFit === 'height';
 
   return (
-    <PreviewCard href={url} title={title} description={description}>
+    <PreviewCard href={url} title={title} description={description} headingOrder={headingOrder}>
       {image ? (
         <Image
           src={image}

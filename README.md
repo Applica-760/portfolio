@@ -34,7 +34,10 @@ React + TypeScript で構築した個人ポートフォリオサイト。GitHub 
   <linkcard url="https://..." title="タイトル" description="説明" image="..."></linkcard>
 </linkcard-container>
 
-<image-row images='["url1", "url2"]'></image-row>
+<image-row>
+  <img src="url1" alt="画像1" />
+  <img src="url2" alt="画像2" />
+</image-row>
 ```
 
 ---
@@ -48,8 +51,8 @@ src/
 │   └── routes.tsx           # /:lang ベースの言語対応ルーティング
 ├── components/
 │   ├── common/              # Header / Footer
-│   ├── profile/             # プロフィールページ専用セクション
-│   ├── works/               # 実績一覧・詳細専用コンポーネント
+│   ├── profile/             # Hero・Links・Education
+│   ├── works/               # Works・Experience 共通のコンポーネント
 │   └── ui/                  # 汎用UIコンポーネント
 │       ├── MarkdownRenderer.tsx
 │       ├── LinkCard.tsx
@@ -57,8 +60,10 @@ src/
 │       └── ImageRow.tsx
 ├── contents/
 │   ├── types.ts             # LocalizedContent<T> など共通型
-│   ├── profile.content.ts   # プロフィールページのコンテンツ（ja/en）
-│   ├── works.content.ts     # 実績一覧メタデータ（ja/en）
+│   ├── hero.content.ts      # 名前・専門分野・SNS
+│   ├── links.content.ts     # リンクカードの集約とトップの掲載順
+│   ├── education.content.ts # 学歴（ja/en）
+│   ├── works.content.ts     # Works・Experience の掲載情報（ja/en）
 │   └── works/               # 各実績の詳細コンテンツ
 │       ├── laplust/
 │       │   ├── content.ja.md
@@ -70,5 +75,6 @@ src/
 │   └── useContent.ts        # 現在言語のコンテンツを返すフック
 └── pages/
     ├── Home/
+    ├── Links/
     └── Works/
 ```

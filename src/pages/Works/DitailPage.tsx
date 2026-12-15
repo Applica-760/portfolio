@@ -2,11 +2,11 @@ import { Anchor, Container, Paper, Title, Text, Stack, Group } from '@mantine/co
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useContent } from '../../hooks/useContent';
-import { works } from '../../contents';
+import { works, type Work } from '../../contents';
 import MarkdownRenderer from '../../components/ui/MarkdownRenderer';
 import TagList from '../../components/works/TagList';
 
-function WorkDetailPage() {
+function WorkDetailPage({ section }: { section: Work['section'] }) {
   const { id, lang } = useParams<{ id: string; lang: string }>();
   const { get, language } = useContent();
   const [markdownContent, setMarkdownContent] = useState<string>('');
@@ -27,6 +27,10 @@ function WorkDetailPage() {
 
   if (!work) {
     return <Navigate to={`/${lang}`} replace />;
+  }
+
+  if (work.section !== section) {
+    return <Navigate to={`/${lang}/${work.section}/${work.id}`} replace />;
   }
 
   const { title, description } = get(work);
