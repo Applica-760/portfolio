@@ -8,7 +8,7 @@ import '../styles/App.css';
 
 function App() {
   return (
-    <MantineProvider>
+    <MantineProvider theme={{ fontFamily: '"Gen Interface JP", system-ui, sans-serif' }}>
       <LanguageProvider>
         <RouterProvider router={router} />
       </LanguageProvider>

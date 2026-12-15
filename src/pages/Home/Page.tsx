@@ -1,6 +1,7 @@
 import { Container, Divider, Grid, Title, SimpleGrid } from '@mantine/core';
 import { useContent } from '../../hooks/useContent';
 import WorkCard from '../../components/works/WorkCard';
+import HeroSection from '../../components/profile/HeroSection';
 import ProfileSection from '../../components/profile/ProfileSection';
 import SummarySection from '../../components/profile/SummarySection';
 import LinkCard from '../../components/ui/LinkCard';
@@ -18,6 +19,8 @@ function HomePage() {
 
   return (
     <Container size="xl" py="xl">
+      <HeroSection />
+      <Divider color="gray.3" my="md" />
       <Grid align="flex-start" gutter="lg">
         <Grid.Col span={{ base: 12, md: 2 }}>
           <Title order={2} size="h1" style={titleStyle}>{profile.heading}</Title>
