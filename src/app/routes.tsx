@@ -1,7 +1,8 @@
-import { createBrowserRouter, Navigate, Outlet, useParams } from 'react-router-dom';
+import { createBrowserRouter, Navigate, Outlet, ScrollRestoration, useParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import HomePage from '../pages/Home/Page';
+import WorksPage from '../pages/Works/Page';
 import WorkDetailPage from '../pages/Works/DitailPage';
 import Header from '../components/common/Header';
 import Footer from '../components/common/Footer';
@@ -24,6 +25,7 @@ function LanguageLayout() {
         <Outlet />
       </main>
       <Footer />
+      <ScrollRestoration />
     </>
   );
 }
@@ -40,6 +42,10 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <HomePage />,
+      },
+      {
+        path: 'works',
+        element: <WorksPage />,
       },
       {
         path: 'works/:id',

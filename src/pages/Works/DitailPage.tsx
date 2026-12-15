@@ -2,17 +2,16 @@ import { Anchor, Container, Paper, Title, Text, Stack, Group } from '@mantine/co
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useContent } from '../../hooks/useContent';
-import { worksContent } from '../../contents';
+import { works } from '../../contents';
 import MarkdownRenderer from '../../components/ui/MarkdownRenderer';
 import TagList from '../../components/works/TagList';
 
 function WorkDetailPage() {
   const { id, lang } = useParams<{ id: string; lang: string }>();
   const { get, language } = useContent();
-  const works = get(worksContent);
   const [markdownContent, setMarkdownContent] = useState<string>('');
 
-  const work = works.works.find((w) => w.id === id);
+  const work = works.find((w) => w.id === id);
 
   useEffect(() => {
     if (work) {
@@ -30,6 +29,8 @@ function WorkDetailPage() {
     return <Navigate to={`/${lang}`} replace />;
   }
 
+  const { title, description } = get(work);
+
   return (
     <Container size="lg" py="xl">
       <Anchor component={Link} to={`/${lang}`} size="lg" fw={700} c="gray.5" style={{ left: '1rem', position: 'fixed', top: '4rem' }}>
@@ -41,12 +42,12 @@ function WorkDetailPage() {
         style={{ borderLeft: '4px solid var(--mantine-primary-color-filled)', paddingLeft: '0.75rem' }}
       >
         <Group gap="xs">
-          <Title order={1}>{work.title}</Title>
+          <Title order={1}>{title}</Title>
           <TagList tags={work.tags} size="md" />
         </Group>
 
         <Text size="sm" c="dimmed">
-          {work.description}
+          {description}
         </Text>
       </Stack>
 

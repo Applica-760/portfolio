@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <linearGradient id="blue" x2=".3" y2="1">
+      <stop stop-color="#419de9"/>
+      <stop offset="1" stop-color="#303a9f"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="36" fill="url(#blue)"/>
+  <g stroke="#b0ecff" stroke-width="4.5" stroke-linejoin="round">
+    <path d="M21 80 52 58v44ZM139 80 108 58v44Z"/>
+    <path d="m52 58 56 44m-56 0 56-44" opacity=".75"/>
+  </g>
+  <g id="feedback">
+    <path d="M52 58C52 24 85 17 101 38" stroke="#8af1ff" stroke-width="6"/>
+    <path d="m106 45-18-7 15-12Z" fill="#8af1ff" stroke="#8af1ff" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+  <use href="#feedback" transform="rotate(180 80 80)"/>
+  <g fill="white">
+    <circle cx="52" cy="58" r="10"/>
+    <circle cx="108" cy="58" r="10"/>
+    <circle cx="52" cy="102" r="10"/>
+    <circle cx="108" cy="102" r="10"/>
+  </g>
+  <g fill="#8af1ff">
+    <circle cx="21" cy="80" r="7"/>
+    <circle cx="139" cy="80" r="7"/>
+  </g>
+</svg>
