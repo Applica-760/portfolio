@@ -6,7 +6,7 @@ import LinksSection from '../../components/profile/LinksSection';
 
 function HomePage() {
   return (
-    <Container size="xl" py="xl">
+    <Container size="xl" pb="xl">
       <HeroSection />
       <Divider color="gray.3" my="md" />
       <WorksSection section="works" />
