@@ -5,7 +5,6 @@ import HomePage from '../pages/Home/Page';
 import LinksPage from '../pages/Links/Page';
 import WorksPage from '../pages/Works/Page';
 import WorkDetailPage from '../pages/Works/DitailPage';
-import Header from '../components/common/Header';
 import Footer from '../components/common/Footer';
 import type { Language } from '../contents/types';
 
@@ -21,7 +20,6 @@ function LanguageLayout() {
 
   return (
     <>
-      <Header />
       <main>
         <Outlet />
       </main>

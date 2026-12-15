@@ -31,7 +31,7 @@ src/
 │   ├── App.tsx              # Root with MantineProvider / LanguageProvider
 │   └── routes.tsx           # Language-aware routing based on /:lang
 ├── components/
-│   ├── common/              # Header / Footer
+│   ├── common/              # Footer
 │   ├── profile/             # Hero, Links, and Education
 │   ├── works/               # Shared Works and Experience components
 │   └── ui/                  # Shared UI components

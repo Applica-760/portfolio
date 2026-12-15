@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { previewContent } from '../../contents';
 import { useContent } from '../../hooks/useContent';
+import PageNavigation from './PageNavigation';
 import Section from './Section';
 
 interface PreviewSectionProps {
@@ -15,17 +16,13 @@ interface PreviewSectionProps {
 function PreviewSection({ title, path, showAll, children }: PreviewSectionProps) {
   const { lang } = useParams();
   const { get } = useContent();
-  const { moreLabel, backLabel } = get(previewContent);
+  const { moreLabel } = get(previewContent);
 
   return (
     <Section
       title={title}
       headingOrder={showAll ? 1 : 2}
-      backLink={showAll && (
-        <Anchor component={Link} to={`/${lang}`} w="fit-content" c="inherit" fw={600} size="md">
-          <span aria-hidden="true">←</span> {backLabel}
-        </Anchor>
-      )}
+      navigation={showAll && <PageNavigation />}
       action={!showAll && (
         <Anchor component={Link} to={`/${lang}/${path}`} c="inherit" fw={600} size="sm">
           {moreLabel} <span aria-hidden="true">→</span>

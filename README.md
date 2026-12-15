@@ -50,7 +50,7 @@ src/
 │   ├── App.tsx              # MantineProvider / LanguageProvider のルート
 │   └── routes.tsx           # /:lang ベースの言語対応ルーティング
 ├── components/
-│   ├── common/              # Header / Footer
+│   ├── common/              # Footer
 │   ├── profile/             # Hero・Links・Education
 │   ├── works/               # Works・Experience 共通のコンポーネント
 │   └── ui/                  # 汎用UIコンポーネント

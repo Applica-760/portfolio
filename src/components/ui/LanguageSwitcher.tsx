@@ -1,38 +1,43 @@
-import { Button, Group } from '@mantine/core';
-import { useNavigate, useParams, useLocation } from 'react-router-dom';
-import { useLanguage } from '../../contexts/LanguageContext';
+import { Anchor, Group, Text } from '@mantine/core';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import type { Language } from '../../contents/types';
 
 function LanguageSwitcher() {
-  const { language, setLanguage } = useLanguage();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const { lang } = useParams<{ lang: string }>();
+  const { lang } = useParams();
+  const { pathname, search, hash } = useLocation();
 
-  const switchLanguage = (newLang: Language) => {
-    setLanguage(newLang);
-    const newPath = location.pathname.replace(`/${lang}`, `/${newLang}`);
-    navigate(newPath);
-  };
+  function renderLanguage(code: Language, label: string) {
+    if (code === lang) {
+      return (
+        <Text component="span" inherit fw={700} lang={code} aria-current="page" aria-label={label}>
+          {code.toUpperCase()}
+        </Text>
+      );
+    }
+
+    return (
+      <Anchor
+        component={Link}
+        to={{ pathname: pathname.replace(`/${lang}`, `/${code}`), search, hash }}
+        preventScrollReset
+        lang={code}
+        hrefLang={code}
+        aria-label={label}
+        inherit
+        fw={500}
+        c="gray.7"
+        py={8}
+      >
+        {code.toUpperCase()}
+      </Anchor>
+    );
+  }
 
   return (
-    <Group gap={0}>
-      <Button
-        variant={language === 'ja' ? 'filled' : 'outline'}
-        size="xs"
-        style={{ borderRadius: '4px 0 0 4px' }}
-        onClick={() => switchLanguage('ja')}
-      >
-        JP
-      </Button>
-      <Button
-        variant={language === 'en' ? 'filled' : 'outline'}
-        size="xs"
-        style={{ borderRadius: '0 4px 4px 0', marginLeft: '-1px' }}
-        onClick={() => switchLanguage('en')}
-      >
-        EN
-      </Button>
+    <Group gap={10} wrap="nowrap" fz="0.9375rem" c="#17191e">
+      {renderLanguage('ja', '日本語')}
+      <Text component="span" inherit c="gray.4" aria-hidden="true">/</Text>
+      {renderLanguage('en', 'English')}
     </Group>
   );
 }

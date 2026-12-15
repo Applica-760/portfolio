@@ -2,6 +2,7 @@ import { Anchor, Group, Image, Stack, Text, Title } from '@mantine/core';
 import { useHover } from '@mantine/hooks';
 import { heroContent, type HeroLink } from '../../contents';
 import { useContent } from '../../hooks/useContent';
+import LanguageSwitcher from '../ui/LanguageSwitcher';
 
 function SocialLink({ label, url, icon }: HeroLink) {
   const { hovered, ref } = useHover<HTMLAnchorElement>();
@@ -32,9 +33,12 @@ function HeroSection() {
   return (
     <section aria-labelledby="hero-title">
       <Stack align="flex-start" gap="clamp(22px, 2.2vw, 32px)" py="clamp(36px, 5vw, 72px)" c="#17191e">
-        <Title id="hero-title" order={1} m={0} fz="clamp(2.125rem, 4.5vw, 3.5rem)" fw={650} lh={1.2}>
-          {name}
-        </Title>
+        <Group w="100%" justify="space-between" gap="xs">
+          <Title id="hero-title" order={1} m={0} fz="min(9vw, clamp(2.125rem, 4.5vw, 3.5rem))" fw={650} lh={1.2}>
+            {name}
+          </Title>
+          <LanguageSwitcher />
+        </Group>
         <Text
           component="ul"
           aria-label={fieldsLabel}

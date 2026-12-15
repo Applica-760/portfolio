@@ -1,9 +1,10 @@
-import { Anchor, Container, Paper, Title, Text, Stack, Group } from '@mantine/core';
-import { Link, useParams, Navigate } from 'react-router-dom';
+import { Container, Paper, Title, Text, Stack, Group } from '@mantine/core';
+import { useParams, Navigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useContent } from '../../hooks/useContent';
 import { works, type Work } from '../../contents';
 import MarkdownRenderer from '../../components/ui/MarkdownRenderer';
+import PageNavigation from '../../components/ui/PageNavigation';
 import TagList from '../../components/works/TagList';
 
 function WorkDetailPage({ section }: { section: Work['section'] }) {
@@ -37,11 +38,10 @@ function WorkDetailPage({ section }: { section: Work['section'] }) {
 
   return (
     <Container size="lg" py="xl">
-      <Anchor component={Link} to={`/${lang}`} size="lg" fw={700} c="gray.5" style={{ left: '1rem', position: 'fixed', top: '4rem' }}>
-        {'< Top'}
-      </Anchor>
+      <PageNavigation />
       <Stack
         gap="xs"
+        mt="xl"
         mb="lg"
         style={{ borderLeft: '4px solid var(--mantine-primary-color-filled)', paddingLeft: '0.75rem' }}
       >
