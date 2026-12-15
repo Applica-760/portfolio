@@ -11,7 +11,7 @@ It features a custom Markdown renderer and a carefully considered component arch
 ## Clean Separation of Content and Logic
 
 All work content is managed as `.md` / `.ts` files under `src/contents/`, with nothing hardcoded into UI components.<br>
-Adding a new work entry requires only adding a content file — no changes to existing components needed.
+To publish a new project, I register it in `works.content.ts` and add Japanese and English Markdown files. The UI components stay the same.
 
 ## Rich Content Authoring with a Custom MarkdownRenderer
 
@@ -28,7 +28,8 @@ Additionally, custom elements allow link cards and image layouts to be embedded 
 ```
 src/
 ├── app/
-│   ├── App.tsx              # Root with MantineProvider / LanguageProvider
+│   ├── App.tsx              # Root with MantineProvider / RouterProvider
+│   ├── LanguageLayout.tsx   # Validate the URL language and set the HTML language
 │   └── routes.tsx           # Language-aware routing based on /:lang
 ├── components/
 │   ├── common/              # Footer
@@ -38,14 +39,13 @@ src/
 ├── contents/
 │   ├── types.ts             # Shared types including LocalizedContent<T>
 │   ├── hero.content.ts      # Name, fields, and social links
-│   ├── links.content.ts     # Link collection and homepage selection
+│   ├── links.content.ts     # Collect link cards by language
+│   ├── featuredLinks.ts     # Homepage links in display order
 │   ├── education.content.ts # Education (ja/en)
 │   ├── works.content.ts     # Works and Experience metadata (ja/en)
 │   └── works/               # Detailed content for each work
-├── contexts/
-│   └── LanguageContext.tsx  # Global language state management
 ├── hooks/
-│   └── useContent.ts        # Hook that returns content for the current language
+│   └── useContent.ts        # Read content in the language specified by the URL
 └── pages/
 ```
 

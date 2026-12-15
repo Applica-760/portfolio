@@ -11,7 +11,7 @@ React + TypeScript で構築し、GitHub Pages にデプロイしています。
 ## コンテンツとロジックの完全分離
 
 各実績のコンテンツは `.md` / `.ts` ファイルとして `src/contents/` 配下に集約しており、UIコンポーネントには一切ハードコードしていません。<br>
-新しい実績を追加する際はコンテンツファイルを追加するだけで、既存コンポーネントへの変更は不要です。
+新しい実績は `works.content.ts` に登録し、日英のMarkdownファイルを追加すれば、既存のUIコンポーネントを変更せずに掲載できます。
 
 ## カスタム MarkdownRenderer によるリッチなコンテンツ記述
 
@@ -28,7 +28,8 @@ React + TypeScript で構築し、GitHub Pages にデプロイしています。
 ```
 src/
 ├── app/
-│   ├── App.tsx              # MantineProvider / LanguageProvider のルート
+│   ├── App.tsx              # MantineProvider / RouterProvider のルート
+│   ├── LanguageLayout.tsx   # URLの言語を検証し、HTMLの言語に反映
 │   └── routes.tsx           # /:lang ベースの言語対応ルーティング
 ├── components/
 │   ├── common/              # Footer
@@ -38,14 +39,13 @@ src/
 ├── contents/
 │   ├── types.ts             # LocalizedContent<T> など共通型
 │   ├── hero.content.ts      # 名前・専門分野・SNS
-│   ├── links.content.ts     # リンクカードの集約とトップの掲載順
+│   ├── links.content.ts     # 言語ごとのリンクカードの集約
+│   ├── featuredLinks.ts     # トップに掲載するリンクと表示順
 │   ├── education.content.ts # 学歴（ja/en）
 │   ├── works.content.ts     # Works・Experience の掲載情報（ja/en）
 │   └── works/               # 各実績の詳細コンテンツ
-├── contexts/
-│   └── LanguageContext.tsx  # 言語状態のグローバル管理
 ├── hooks/
-│   └── useContent.ts        # 現在言語のコンテンツを返すフック
+│   └── useContent.ts        # URLの言語に対応するコンテンツを返すフック
 └── pages/
 ```
 

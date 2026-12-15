@@ -23,7 +23,9 @@ React + TypeScript で構築した個人ポートフォリオサイト。GitHub 
 
 ### コンテンツとロジックの完全分離
 
-各実績のコンテンツは `.md` / `.ts` ファイルとして `src/contents/` 配下に集約しており、UIコンポーネントには一切ハードコードしていません。新しい実績を追加する際はコンテンツファイルを追加するだけで、既存コンポーネントへの変更は不要です。
+各実績のコンテンツは `src/contents/` 配下で管理しています。新しい実績を追加するには、`works.content.ts` に実績を登録し、`works/<id>/` に `content.ja.md` と `content.en.md` を作成します。
+
+トップのLinksには `featuredLinks.ts` の掲載順で、各言語のMarkdownにあるリンクカードを表示します。指定したURLが見つからない場合、開発中はそのカードを省き、本番ビルドでは対象の言語とURLを報告して停止します。
 
 ### カスタム MarkdownRenderer によるリッチなコンテンツ記述
 
@@ -47,7 +49,8 @@ React + TypeScript で構築した個人ポートフォリオサイト。GitHub 
 ```
 src/
 ├── app/
-│   ├── App.tsx              # MantineProvider / LanguageProvider のルート
+│   ├── App.tsx              # MantineProvider / RouterProvider のルート
+│   ├── LanguageLayout.tsx   # URLの言語を検証し、HTMLの言語に反映
 │   └── routes.tsx           # /:lang ベースの言語対応ルーティング
 ├── components/
 │   ├── common/              # Footer
@@ -61,7 +64,8 @@ src/
 ├── contents/
 │   ├── types.ts             # LocalizedContent<T> など共通型
 │   ├── hero.content.ts      # 名前・専門分野・SNS
-│   ├── links.content.ts     # リンクカードの集約とトップの掲載順
+│   ├── links.content.ts     # 言語ごとのリンクカードの集約
+│   ├── featuredLinks.ts     # トップに掲載するリンクと表示順
 │   ├── education.content.ts # 学歴（ja/en）
 │   ├── works.content.ts     # Works・Experience の掲載情報（ja/en）
 │   └── works/               # 各実績の詳細コンテンツ
@@ -69,10 +73,8 @@ src/
 │       │   ├── content.ja.md
 │       │   └── content.en.md
 │       └── ...
-├── contexts/
-│   └── LanguageContext.tsx  # 言語状態のグローバル管理
 ├── hooks/
-│   └── useContent.ts        # 現在言語のコンテンツを返すフック
+│   └── useContent.ts        # URLの言語に対応するコンテンツを返すフック
 └── pages/
     ├── Home/
     ├── Links/
