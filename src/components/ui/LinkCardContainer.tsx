@@ -7,17 +7,7 @@ interface LinkCardContainerProps {
 
 function LinkCardContainer({ children }: LinkCardContainerProps) {
   return (
-    <SimpleGrid
-      cols={{ base: 1, sm: 2 }}
-      spacing="lg"
-      style={{ 
-        marginTop: '1rem', 
-        marginBottom: '1rem',
-        maxWidth: '90%',
-        marginLeft: 'auto',
-        marginRight: 'auto',
-      }}
-    >
+    <SimpleGrid cols={{ base: 1, xs: 2 }} spacing="xl" verticalSpacing={36}>
       {children}
     </SimpleGrid>
   );

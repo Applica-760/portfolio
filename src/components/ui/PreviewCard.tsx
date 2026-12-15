@@ -7,27 +7,32 @@ type PreviewCardProps = {
   title: string;
   description?: string;
   headingOrder?: 2 | 3;
-  background?: string;
   children: ReactNode;
 } & ({ to: string } | { href: string });
 
+export function PreviewThumbnail({ background, children }: { background?: string; children: ReactNode }) {
+  return (
+    <Center
+      className={classes.thumbnail}
+      aria-hidden="true"
+      pos="relative"
+      style={{
+        aspectRatio: '16 / 10',
+        borderRadius: 18,
+        overflow: 'hidden',
+        background: background ?? 'var(--mantine-color-gray-1)',
+      }}
+    >
+      {children}
+    </Center>
+  );
+}
+
 function PreviewCard(props: PreviewCardProps) {
-  const { title, description, headingOrder = 3, background, children } = props;
+  const { title, description, headingOrder = 3, children } = props;
   const content = (
     <Stack gap="md">
-      <Center
-        className={classes.thumbnail}
-        aria-hidden="true"
-        pos="relative"
-        style={{
-          aspectRatio: '16 / 10',
-          borderRadius: 18,
-          overflow: 'hidden',
-          background: background ?? 'var(--mantine-color-gray-1)',
-        }}
-      >
-        {children}
-      </Center>
+      {children}
       <div>
         <Title className={classes.title} order={headingOrder} fz="clamp(1.125rem, 1.8vw, 1.5rem)" fw={650} lh={1.35}>
           {title}<span aria-hidden="true">&nbsp;↗</span>

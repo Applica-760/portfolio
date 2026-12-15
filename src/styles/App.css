@@ -12,9 +12,3 @@ h1 {
 p {
   line-height: 1.8;
 }
-
-.markdown-content > h1:not(:first-child) {
-  border-top: 1px solid var(--mantine-color-gray-3);
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-}

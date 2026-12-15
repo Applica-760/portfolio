@@ -1,26 +1,20 @@
-import { Group, Image } from '@mantine/core';
+import { Group, Image, Text } from '@mantine/core';
 import type { TechIcon } from '../../contents';
 
 interface TagListProps {
   tags: TechIcon[];
-  size?: 'sm' |'md'| 'lg';
 }
 
-function TagList({ tags, size = 'sm' }: TagListProps) {
-  const iconSize = { sm: 48, md: 51.2, lg: 80 }[size];
-
+function TagList({ tags }: TagListProps) {
   if (tags.length === 0) return null;
 
   return (
-    <Group gap="xs">
+    <Group component="ul" gap="md">
       {tags.map((tag) => (
-        <Image
-          key={tag.icon}
-          src={`https://skillicons.dev/icons?i=${tag.icon}`}
-          alt={tag.label}
-          h={iconSize}
-          w={iconSize}
-        />
+        <Group component="li" key={tag.icon} gap={7} wrap="nowrap">
+          <Image src={`https://skillicons.dev/icons?i=${tag.icon}`} alt="" h={22} w={22} />
+          <Text component="span" size="sm" fw={500}>{tag.label}</Text>
+        </Group>
       ))}
     </Group>
   );

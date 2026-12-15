@@ -1,0 +1,131 @@
+.content {
+  color: #24262b;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.content > p,
+.content > section > div > :is(p, ul, ol),
+.content li > p {
+  font-weight: 500;
+  line-height: 1.75;
+}
+
+.content > p {
+  margin-bottom: var(--mantine-spacing-xl);
+}
+
+.content > section {
+  display: grid;
+  gap: 1rem var(--mantine-spacing-xl);
+  border-top: 1px solid var(--mantine-color-gray-3);
+  padding-block: clamp(28px, 4vw, 52px);
+}
+
+.content > section > div {
+  min-width: 0;
+}
+
+.content > section > h2,
+.content > section > div > :is(h3, h4) {
+  color: #17191e;
+  font-weight: 650;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.content > section > h2 {
+  font-size: 1.375rem;
+}
+
+@media (min-width: 48em) {
+  .content {
+    font-size: 1.125rem;
+  }
+
+  .content > section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  }
+
+  .content > section > h2 {
+    font-size: clamp(1.25rem, 1.95vw, 1.5rem);
+  }
+}
+
+.content > section > div > :not(style) ~ :not(style) {
+  margin-top: 1rem;
+}
+
+.content > section > div > h3 {
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-weight: 600;
+}
+
+.content > section > div > :not(style) ~ h3 {
+  margin-top: 2rem;
+}
+
+.content > section > div > h3 + :not(style) {
+  margin-top: 0.75rem;
+}
+
+.content :is(ul, ol) {
+  padding-inline-start: 1.4em;
+}
+
+.content li + li,
+.content li > :is(ul, ol) {
+  margin-top: 0.5rem;
+}
+
+.content li::marker {
+  color: var(--mantine-color-gray-6);
+}
+
+.content :is(p, li, h4) a {
+  color: #17191e;
+  text-decoration: underline;
+  text-decoration-color: var(--mantine-color-gray-5);
+  text-underline-offset: 0.22em;
+}
+
+.content :is(p, li, h4) a:hover {
+  color: var(--mantine-primary-color-filled);
+  text-decoration-color: currentColor;
+}
+
+.content > section > div > img,
+.content :is(p, li) img {
+  display: block;
+  max-width: 100%;
+  min-width: min(100%, 20rem);
+  height: auto;
+  margin-inline: auto;
+  border-radius: 1rem;
+}
+
+.content li img {
+  margin-top: 1rem;
+}
+
+.content pre,
+.content :not(pre) > code {
+  background: var(--mantine-color-gray-1);
+  border-radius: 0.35em;
+  padding: 0.15em 0.35em;
+  font-size: 0.875em;
+}
+
+.content pre {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  overflow-x: auto;
+  line-height: 1.6;
+}
+
+.imageRow > img {
+  flex: 1 1 0;
+  min-width: 8rem;
+  height: auto;
+  border-radius: 0.75rem;
+}

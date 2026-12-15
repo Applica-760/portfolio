@@ -1,5 +1,6 @@
-import { Box } from '@mantine/core';
+import { Flex } from '@mantine/core';
 import type { ReactNode } from 'react';
+import classes from '../../styles/MarkdownRenderer.module.css';
 
 interface ImageRowProps {
   children: ReactNode;
@@ -7,21 +8,9 @@ interface ImageRowProps {
 
 function ImageRow({ children }: ImageRowProps) {
   return (
-    <Box
-      style={{
-        display: 'flex',
-        flexDirection: 'row',
-        justifyContent: 'center',
-        alignItems: 'flex-start',
-        gap: '0.5rem',
-        marginTop: '1rem',
-        marginBottom: '1rem',
-        flexWrap: 'nowrap',
-        overflowX: 'auto',
-      }}
-    >
+    <Flex className={classes.imageRow} gap="sm" align="flex-start" pb="xs" style={{ overflowX: 'auto' }}>
       {children}
-    </Box>
+    </Flex>
   );
 }
 
