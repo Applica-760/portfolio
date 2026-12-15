@@ -2,16 +2,13 @@
 
 import { MantineProvider } from '@mantine/core';
 import { RouterProvider } from 'react-router-dom';
-import { LanguageProvider } from '../contexts/LanguageContext';
 import { router } from './routes';
 import '../styles/App.css';
 
 function App() {
   return (
     <MantineProvider theme={{ fontFamily: '"Gen Interface JP", system-ui, sans-serif' }}>
-      <LanguageProvider>
-        <RouterProvider router={router} />
-      </LanguageProvider>
+      <RouterProvider router={router} />
     </MantineProvider>
   );
 }

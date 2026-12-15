@@ -1,32 +1,18 @@
-import { createBrowserRouter, Navigate, Outlet, ScrollRestoration, useParams } from 'react-router-dom';
-import { useEffect } from 'react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { createBrowserRouter, Navigate, type LoaderFunctionArgs } from 'react-router-dom';
+import LanguageLayout from './LanguageLayout';
 import HomePage from '../pages/Home/Page';
 import LinksPage from '../pages/Links/Page';
 import WorksPage from '../pages/Works/Page';
 import WorkDetailPage from '../pages/Works/DitailPage';
-import Footer from '../components/common/Footer';
-import type { Language } from '../contents/types';
 
-function LanguageLayout() {
-  const { lang } = useParams<{ lang: string }>();
-  const { setLanguage } = useLanguage();
+const markdownFiles = import.meta.glob<string>('../contents/works/*/content.*.md', {
+  query: '?raw',
+  import: 'default',
+});
 
-  useEffect(() => {
-    if (lang && (lang === 'ja' || lang === 'en')) {
-      setLanguage(lang as Language);
-    }
-  }, [lang, setLanguage]);
-
-  return (
-    <>
-      <main>
-        <Outlet />
-      </main>
-      <Footer />
-      <ScrollRestoration />
-    </>
-  );
+function loadWorkContent({ params }: LoaderFunctionArgs) {
+  const load = markdownFiles[`../contents/works/${params.id}/content.${params.lang}.md`];
+  return load?.() ?? '';
 }
 
 export const router = createBrowserRouter([
@@ -48,6 +34,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'works/:id',
+        loader: loadWorkContent,
         element: <WorkDetailPage section="works" />,
       },
       {
@@ -56,6 +43,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'experience/:id',
+        loader: loadWorkContent,
         element: <WorkDetailPage section="experience" />,
       },
       {

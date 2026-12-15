@@ -1,8 +1,8 @@
-import { useLanguage } from '../contexts/LanguageContext';
-import type { LocalizedContent } from '../contents/types';
+import { useParams } from 'react-router-dom';
+import type { Language, LocalizedContent } from '../contents/types';
 
 export function useContent() {
-  const { language } = useLanguage();
+  const { lang: language = 'ja' } = useParams<{ lang: Language }>();
 
   return {
     get: <T,>(content: LocalizedContent<T>): T => content[language],

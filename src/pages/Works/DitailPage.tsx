@@ -1,6 +1,5 @@
 import { Container, Grid, Title, Text, Stack } from '@mantine/core';
-import { useParams, Navigate } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { Navigate, useLoaderData, useParams } from 'react-router-dom';
 import { useContent } from '../../hooks/useContent';
 import { works, type Work } from '../../contents';
 import MarkdownRenderer from '../../components/ui/MarkdownRenderer';
@@ -9,30 +8,17 @@ import TagList from '../../components/works/TagList';
 import { WorkThumbnail } from '../../components/works/WorkCard';
 
 function WorkDetailPage({ section }: { section: Work['section'] }) {
-  const { id, lang } = useParams<{ id: string; lang: string }>();
+  const { id } = useParams();
   const { get, language } = useContent();
-  const [markdownContent, setMarkdownContent] = useState<string>('');
-
+  const markdownContent = useLoaderData<string>();
   const work = works.find((w) => w.id === id);
 
-  useEffect(() => {
-    if (work) {
-      import(`../../contents/works/${work.id}/content.${language}.md?raw`)
-        .then((module) => {
-          setMarkdownContent(module.default);
-        })
-        .catch(() => {
-          setMarkdownContent('');
-        });
-    }
-  }, [work, language]);
-
   if (!work) {
-    return <Navigate to={`/${lang}`} replace />;
+    return <Navigate to={`/${language}`} replace />;
   }
 
   if (work.section !== section) {
-    return <Navigate to={`/${lang}/${work.section}/${work.id}`} replace />;
+    return <Navigate to={`/${language}/${work.section}/${work.id}`} replace />;
   }
 
   const { title, description } = get(work);
