@@ -8,7 +8,7 @@ import Section from './Section';
 
 interface PreviewSectionProps {
   title: string;
-  path: string;
+  path?: string;
   showAll: boolean;
   children: ReactNode;
 }
@@ -23,7 +23,7 @@ function PreviewSection({ title, path, showAll, children }: PreviewSectionProps)
       title={title}
       headingOrder={showAll ? 1 : 2}
       navigation={showAll && <PageNavigation />}
-      action={!showAll && (
+      action={!showAll && path && (
         <Anchor component={Link} to={`/${lang}/${path}`} c="inherit" fw={600} size="sm">
           {moreLabel} <span aria-hidden="true">→</span>
         </Anchor>

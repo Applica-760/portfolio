@@ -14,7 +14,7 @@ function WorksSection({ section, showAll = false }: WorksSectionProps) {
   const items = works.filter(work => work.section === section && (showAll || work.featured));
 
   return (
-    <PreviewSection title={heading} path={section} showAll={showAll}>
+    <PreviewSection title={heading} path={section === 'works' ? section : undefined} showAll={showAll}>
       {items.map(work => (
         <WorkCard key={work.id} work={work} headingOrder={showAll ? 2 : 3} />
       ))}
