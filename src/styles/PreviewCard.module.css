@@ -1,0 +1,27 @@
+.card {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.card,
+.card:hover {
+  color: #17191e;
+  text-decoration: none;
+}
+
+.card:is(:hover, :focus-visible) .title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .thumbnail {
+    transition: transform 220ms ease-out;
+  }
+
+  .card:hover .thumbnail {
+    transform: scale(1.035);
+  }
+}
