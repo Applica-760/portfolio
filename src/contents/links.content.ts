@@ -1,4 +1,5 @@
 import type { Language } from './types';
+import { featuredUrls } from './featuredLinks';
 import { works } from './works.content';
 
 export interface LinkItem {
@@ -9,12 +10,6 @@ export interface LinkItem {
   imageFit?: 'width' | 'height';
 }
 
-const featuredUrls = [
-  'https://note.com/laplust/n/n35b7987e61c6',
-  'https://ibisml.org/ibis2024/posters/#:~:text=1%2DE%2D16,-%5D%20Echo%20State%20Network',
-  'https://wicon.jp/2023/final',
-];
-
 const cards = import.meta.glob<LinkItem[]>('./works/*/content.*.md', {
   query: '?linkcards',
   import: 'default',
@@ -24,17 +19,18 @@ const cards = import.meta.glob<LinkItem[]>('./works/*/content.*.md', {
 function collectLinks(lang: Language) {
   const byUrl = new Map<string, LinkItem>();
   for (const work of works) {
-    for (const card of cards[`./works/${work.id}/content.${lang}.md`]) {
+    for (const card of cards[`./works/${work.id}/content.${lang}.md`] ?? []) {
       byUrl.set(card.url, card.image ? card : { ...card, image: work.icon, imageFit: 'height' });
     }
   }
 
-  const featured = featuredUrls.map(url => {
+  const featured: LinkItem[] = [];
+  for (const url of featuredUrls) {
     const item = byUrl.get(url);
-    if (!item) throw new Error(`Missing featured link (${lang}): ${url}`);
+    if (!item) continue;
+    featured.push(item);
     byUrl.delete(url);
-    return item;
-  });
+  }
 
   return { heading: 'Links', featured, items: [...featured, ...byUrl.values()] };
 }
